@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrativo | Castelia Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <i class="fa-solid fa-tent-arrow-left-right"></i>
+                <h1>Parque Diversiones</h1>
+            </div>
+            <p>Sistema de Gestión de Atracciones</p>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <section class="inventory-section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-list-check"></i> Inventario de Atracciones</h2>
+                <span id="counter" class="counter-badge">0 registradas</span>
+            </div>
+            <div id="contenedor-atracciones" class="grid-layout">
+                </div>
+        </section>
+
+        <aside class="form-aside">
+            <div class="sticky-form">
+                <h2 id="form-title">Gestión de Registro</h2>
+                <form id="formulario-atraccion">
+                    <input type="hidden" id="atraccion-id">
+                    
+                    <div class="field-row">
+                        <label>Nombre de la Atracción</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-tag"></i>
+                            <input type="text" id="nombre" placeholder="Nombre oficial" required>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <label>Categoría</label>
+                        <select id="categoria" required>
+                            <option value="" disabled selected>Seleccione...</option>
+                            <option value="infantil">Infantil</option>
+                            <option value="familiar">Familiar</option>
+                            <option value="extrema">Extrema</option>
+                            <option value="acuatica">Acuática</option>
+                        </select>
+                    </div>
+
+                    <div class="field-row">
+                        <label>Estado de Operación</label>
+                        <select id="estado" required>
+                            <option value="activa">Activa</option>
+                            <option value="mantenimiento">Mantenimiento</option>
+                            <option value="fuera de servicio">Fuera de Servicio</option>
+                        </select>
+                    </div>
+
+                    <div class="field-row double">
+                        <div>
+                            <label>Altura Mín.</label>
+                            <input type="number" id="altura" placeholder="cm" required>
+                        </div>
+                        <div>
+                            <label>Espera Prom.</label>
+                            <input type="number" id="espera" placeholder="min" required>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" id="btn-guardar" class="btn-bubble-pro">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
+                        </button>
+                        <button type="button" id="btn-cancelar" class="btn-cancel-pro" style="display: none;">
+                            Cancelar Edición
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "atracciones": [
+    {
+      "nombre": "Río Salvaje",
+      "categoria": "acuatica",
+      "estado": "activa",
+      "alturaMinima": 110,
+      "tiempoEspera": 30,
+      "id": "3"
+    },
+    {
+      "nombre": "Carrusel de Fantasía",
+      "categoria": "familiar",
+      "estado": "fuera de servicio",
+      "alturaMinima": 3,
+      "tiempoEspera": 3,
+      "id": "zhUuwjC"
+    },
+    {
+      "nombre": "Río Salvaje",
+      "categoria": "acuatica",
+      "estado": "activa",
+      "alturaMinima": 6,
+      "tiempoEspera": 6,
+      "id": "800g229"
+    }
+  ]
+}

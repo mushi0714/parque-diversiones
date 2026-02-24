@@ -1,0 +1,10 @@
+# Dependencias (NUNCA se suben porque son muy pesadas)
+node_modules/
+
+# Archivos de configuración local y logs
+npm-debug.log*
+.DS_Store
+.env
+
+# Base de datos local (opcional, si quieres que cada uno tenga su data limpia)
+# db.json

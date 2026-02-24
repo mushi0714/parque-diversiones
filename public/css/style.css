@@ -1,0 +1,337 @@
+/* CASTELIA STUDIO - Dashboard Administrativo Profesional 
+    Proyecto: Gestión de Atracciones Circenses
+    Paleta: Azul Medianoche, Dorado Envejecido y Blanco Hueso
+*/
+
+:root {
+    --primary: #1a1a2e;
+    --primary-light: #2a2a4e;
+    --accent: #c5a059;
+    --accent-dark: #a38245;
+    --danger: #8d0b0b;
+    --bg-body: #f4f7f6;
+    --white: #ffffff;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --shadow-premium: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: 'Exo 2', sans-serif;
+    background-color: var(--bg-body);
+    margin: 0;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* --- DASHBOARD HEADER --- */
+.dashboard-header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 1.2rem 3rem;
+    border-bottom: 4px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-area i {
+    font-size: 1.8rem;
+    color: var(--accent);
+}
+
+.logo-area h1 {
+    font-size: 1.6rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- LAYOUT PRINCIPAL --- */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 1fr 400px; /* Columna derecha un poco más ancha para respirar */
+    gap: 3rem;
+    padding: 3rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* --- SECCIÓN IZQUIERDA: INVENTARIO --- */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-header h2 {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.counter-badge {
+    background: var(--primary);
+    color: var(--accent);
+    padding: 6px 18px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border: 1px solid var(--accent);
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.atraccion-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid #eef0f2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: var(--transition);
+}
+
+.atraccion-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.atraccion-card h3 {
+    margin: 0 0 1.2rem 0;
+    color: var(--primary);
+    font-size: 1.25rem;
+    border-bottom: 2px solid #f8f9fa;
+    padding-bottom: 10px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.info-row span { color: var(--text-muted); }
+
+/* --- SECCIÓN DERECHA: GESTIÓN DE REGISTRO --- */
+.sticky-form {
+    background: var(--white);
+    padding: 2.8rem; /* Mayor acolchado interno */
+    border-radius: 25px;
+    box-shadow: var(--shadow-premium);
+    position: sticky;
+    top: 2rem;
+    border-top: 6px solid var(--primary);
+}
+
+.sticky-form h2 {
+    margin: 0 0 2.5rem 0; /* Espacio extra bajo el título */
+    text-align: center;
+    color: var(--primary);
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+/* Espaciado respirado entre renglones */
+.field-row {
+    margin-bottom: 1.8rem; /* Espaciado entre grupos de campos */
+}
+
+.field-row label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px; /* Espacio entre etiqueta e input */
+    letter-spacing: 0.8px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 14px;
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 14px 14px 42px; /* Inputs más altos y cómodos */
+    border: 2px solid #f1f3f5;
+    border-radius: 10px;
+    font-family: 'Exo 2';
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background: #fdfdfd;
+}
+
+.field-row.double {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field-row.double input {
+    padding-left: 14px; /* Sin iconos en campos dobles */
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--white);
+}
+
+/* --- BOTONES CÁPSULA PROFESIONALES --- */
+.actions {
+    margin-top: 3.5rem; /* El botón de guardar ahora respira profundamente */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-bubble-pro {
+    background: var(--primary);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 16px;
+    border-radius: 50px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.btn-bubble-pro:hover {
+    background: var(--accent);
+    color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(197, 160, 89, 0.4);
+}
+
+.btn-cancel-pro {
+    background: transparent;
+    border: 1px solid #ddd;
+    color: #b2bec3;
+    padding: 12px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-cancel-pro:hover {
+    background: #fff5f5;
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* --- ESTADOS Y NOTIFICACIONES --- */
+.status-indicator {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.status-activa { background: #e8f5e9; color: #2e7d32; }
+.status-mantenimiento { background: #fff3e0; color: #ef6c00; }
+.status-fuera-de-servicio { background: #ffebee; color: #c62828; }
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+
+.card-actions button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: #f8f9fa;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-edit-card { color: var(--accent); }
+.btn-delete-card { color: var(--danger); }
+
+.card-actions button:hover {
+    transform: scale(1.1) rotate(8deg);
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* TOAST NOTIFICATIONS */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: var(--primary);
+    color: var(--accent);
+    padding: 1.2rem 2.5rem;
+    border-radius: 60px;
+    border: 1px solid var(--accent);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 700;
+    transform: translateY(150%);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 10000;
+}
+
+.toast.show { transform: translateY(0); }
+
+/* RESPONSIVIDAD */
+@media (max-width: 1200px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+    .form-aside { order: -1; }
+    .sticky-form { position: static; }
+}
